@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transforming Bangladesh's Coastal Belt: Integrated SDG Framework</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiMxZTQwYWYiLz4KPHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4PSI4IiB5PSI4Ij4KPHBhdGggZD0iTTEyIDJMMTMuMDkgOC4yNkwyMSA5TDEzLjA5IDE1Ljc0TDEyIDIyTDEwLjkxIDE1Ljc0TDMgOUwxMC45MSA4LjI2TDEyIDJaIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4KPC9zdmc+" alt="ShapeSpire" class="nav-logo-img">
+                <span class="nav-title">Bangladesh SDG Framework</span>
+            </div>
+            <div class="nav-menu">
+                <button class="nav-item active" data-section="dashboard">Dashboard</button>
+                <button class="nav-item" data-section="research">Research Data</button>
+                <button class="nav-item" data-section="charts">Charts & Analysis</button>
+                <button class="nav-item" data-section="sdg">SDG Framework</button>
+                <button class="nav-item" data-section="calculator">Impact Calculator</button>
+                <button class="nav-item" data-section="export">Export & Share</button>
+            </div>
+            <div class="nav-actions">
+                <div class="search-container">
+                    <input type="text" id="globalSearch" placeholder="Search research data...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <button class="language-toggle" id="languageToggle">
+                    <span class="lang-text">EN</span>
+                    <span class="lang-divider">|</span>
+                    <span class="lang-text inactive">বাং</span>
+                </button>
+                <button class="stakeholder-selector" id="stakeholderSelector">
+                    <i class="fas fa-user-tie"></i>
+                    <span>Policy Maker</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-bg"></div>
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">Transforming Bangladesh's Coastal Belt</h1>
+                    <p class="hero-subtitle">World's First Comprehensive 17-SDG Integration Framework for Sustainable Coastal Development</p>
+                    <div class="hero-stats">
+                        <div class="stat-item" data-target="35000">
+                            <div class="stat-number">0</div>
+                            <div class="stat-label">Seasonal Workers</div>
+                        </div>
+                        <div class="stat-item" data-target="700">
+                            <div class="stat-number">0</div>
+                            <div class="stat-suffix">M BDT</div>
+                            <div class="stat-label">Annual Industry Value</div>
+                        </div>
+                        <div class="stat-item" data-target="17">
+                            <div class="stat-number">0</div>
+                            <div class="stat-label">SDGs Integrated</div>
+                        </div>
+                        <div class="stat-item" data-target="570">
+                            <div class="stat-number">0</div>
+                            <div class="stat-suffix">M People</div>
+                            <div class="stat-label">Global Impact Potential</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="sdg-wheel" id="sdgWheel">
+                        <div class="sdg-center">
+                            <span>17 SDGs</span>
+                            <small>Integrated Framework</small>
+                        </div>
+                        <div class="sdg-segments"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="section-header">
+                <h2>Executive Dashboard</h2>
+                <p>Comprehensive overview of research findings and impact metrics</p>
+            </div>
+            
+            <div class="summary-cards">
+                <div class="summary-card" data-id="population">
+                    <div class="card-icon">👥</div>
+                    <div class="card-content">
+                        <h3>Population Impact</h3>
+                        <div class="card-value">35,000+</div>
+                        <div class="card-subtitle">Seasonal workers affected</div>
+                        <div class="card-trend positive">+12% annually</div>
+                    </div>
+                    <div class="card-chart">
+                        <canvas id="populationChart" width="100" height="60"></canvas>
+                    </div>
+                </div>
+
+                <div class="summary-card" data-id="economic">
+                    <div class="card-icon">💰</div>
+                    <div class="card-content">
+                        <h3>Economic Value</h3>
+                        <div class="card-value">৳600-800M</div>
+                        <div class="card-subtitle">Annual industry value</div>
+                        <div class="card-trend highlight">80% national production</div>
+                    </div>
+                    <div class="card-chart">
+                        <canvas id="economicChart" width="100" height="60"></canvas>
+                    </div>
+                </div>
+
+                <div class="summary-card" data-id="climate">
+                    <div class="card-icon">🌪️</div>
+                    <div class="card-content">
+                        <h3>Climate Risk</h3>
+                        <div class="card-value">77.33%</div>
+                        <div class="card-subtitle">Cyclone exposure rate</div>
+                        <div class="card-trend negative">Increasing with climate change</div>
+                    </div>
+                    <div class="card-chart">
+                        <canvas id="climateChart" width="100" height="60"></canvas>
+                    </div>
+                </div>
+
+                <div class="summary-card" data-id="sdg">
+                    <div class="card-icon">🎯</div>
+                    <div class="card-content">
+                        <h3>SDG Integration</h3>
+                        <div class="card-value">All 17</div>
+                        <div class="card-subtitle">Goals addressed simultaneously</div>
+                        <div class="card-trend highlight">First comprehensive framework</div>
+                    </div>
+                    <div class="card-chart">
+                        <canvas id="sdgProgressChart" width="100" height="60"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-insights">
+                <div class="insights-left">
+                    <div class="insight-card">
+                        <h3>Key Research Findings</h3>
+                        <div class="findings-list">
+                            <div class="finding-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>77.33% cyclone exposure requires immediate climate adaptation</span>
+                            </div>
+                            <div class="finding-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>৳700M annual industry value supports 35,000+ seasonal workers</span>
+                            </div>
+                            <div class="finding-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Integrated SDG approach can benefit 570M people globally</span>
+                            </div>
+                            <div class="finding-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Mangrove restoration potential: 8,000+ tons CO₂ offset</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="insights-right">
+                    <div class="timeline-card">
+                        <h3>Research Timeline</h3>
+                        <div class="timeline">
+                            <div class="timeline-item completed">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>Baseline Assessment</h4>
+                                    <span>Oct 2024 - Dec 2024</span>
+                                </div>
+                            </div>
+                            <div class="timeline-item completed">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>Data Collection</h4>
+                                    <span>Jan 2025 - Mar 2025</span>
+                                </div>
+                            </div>
+                            <div class="timeline-item active">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>Analysis & Framework</h4>
+                                    <span>Apr 2025 - Aug 2025</span>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>Implementation</h4>
+                                    <span>Sep 2025 - Dec 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Research Data Section -->
+        <section id="research" class="section">
+            <div class="section-header">
+                <h2>Research Data Explorer</h2>
+                <p>Interactive access to 42 comprehensive data tables</p>
+                <div class="section-filters">
+                    <select id="dataCategory">
+                        <option value="all">All Categories</option>
+                        <option value="socioeconomic">Socioeconomic Analysis</option>
+                        <option value="environmental">Environmental Impact</option>
+                        <option value="sdg">SDG Implementation</option>
+                        <option value="economic">Economic Projections</option>
+                    </select>
+                    <input type="text" id="dataSearch" placeholder="Search within data...">
+                    <button class="export-btn" id="exportData">
+                        <i class="fas fa-download"></i>
+                        Export Data
+                    </button>
+                </div>
+            </div>
+
+            <div class="data-tables-container">
+                <div class="table-card active" data-table="income-distribution">
+                    <div class="table-header">
+                        <h3>Income Distribution by Worker Categories</h3>
+                        <div class="table-actions">
+                            <button class="table-expand"><i class="fas fa-expand-arrows-alt"></i></button>
+                            <button class="table-export"><i class="fas fa-download"></i></button>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Low Income (%)</th>
+                                    <th>Moderate Income (%)</th>
+                                    <th>High Income (%)</th>
+                                    <th>Total Workers</th>
+                                    <th>Avg Annual Income</th>
+                                    <th>Debt Ratio (%)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="incomeTableBody">
+                                <!-- Data populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="table-card" data-table="fish-processing">
+                    <div class="table-header">
+                        <h3>Fish Processing Analysis by Species</h3>
+                        <div class="table-actions">
+                            <button class="table-expand"><i class="fas fa-expand-arrows-alt"></i></button>
+                            <button class="table-export"><i class="fas fa-download"></i></button>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Species</th>
+                                    <th>Processing Rate (%)</th>
+                                    <th>Market Value (BDT/kg)</th>
+                                    <th>Sustainability Risk</th>
+                                    <th>Annual Volume (tons)</th>
+                                    <th>Export Potential (%)</th>
+                                    <th>Conservation Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="fishTableBody">
+                                <!-- Data populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="table-card" data-table="disaster-vulnerability">
+                    <div class="table-header">
+                        <h3>Disaster Vulnerability Assessment</h3>
+                        <div class="table-actions">
+                            <button class="table-expand"><i class="fas fa-expand-arrows-alt"></i></button>
+                            <button class="table-export"><i class="fas fa-download"></i></button>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Disaster Type</th>
+                                    <th>Exposure (%)</th>
+                                    <th>Severity</th>
+                                    <th>Economic Impact (BDT)</th>
+                                    <th>Frequency (per decade)</th>
+                                    <th>Preparedness Score</th>
+                                    <th>Adaptation Measures</th>
+                                </tr>
+                            </thead>
+                            <tbody id="disasterTableBody">
+                                <!-- Data populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts & Analysis Section -->
+        <section id="charts" class="section">
+            <div class="section-header">
+                <h2>Charts & Visualizations</h2>
+                <p>Interactive analysis of 20+ key research indicators</p>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Income Distribution Analysis</h3>
+                        <div class="chart-controls">
+                            <button class="chart-download"><i class="fas fa-download"></i></button>
+                            <button class="chart-fullscreen"><i class="fas fa-expand"></i></button>
+                        </div>
+                    </div>
+                    <div class="chart-container" style="position: relative; height: 300px;">
+                        <canvas id="incomeDistributionChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Disaster Exposure by Type</h3>
+                        <div class="chart-controls">
+                            <button class="chart-download"><i class="fas fa-download"></i></button>
+                            <button class="chart-fullscreen"><i class="fas fa-expand"></i></button>
+                        </div>
+                    </div>
+                    <div class="chart-container" style="position: relative; height: 300px;">
+                        <canvas id="disasterExposureChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>SDG Progress Framework</h3>
+                        <div class="chart-controls">
+                            <button class="chart-download"><i class="fas fa-download"></i></button>
+                            <button class="chart-fullscreen"><i class="fas fa-expand"></i></button>
+                        </div>
+                    </div>
+                    <div class="chart-container" style="position: relative; height: 300px;">
+                        <canvas id="sdgProgressRadarChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Investment Timeline Projections</h3>
+                        <div class="chart-controls">
+                            <button class="chart-download"><i class="fas fa-download"></i></button>
+                            <button class="chart-fullscreen"><i class="fas fa-expand"></i></button>
+                        </div>
+                    </div>
+                    <div class="chart-container" style="position: relative; height: 300px;">
+                        <canvas id="investmentTimelineChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card large">
+                    <div class="chart-header">
+                        <h3>Economic Growth vs Population Timeline</h3>
+                        <div class="chart-controls">
+                            <button class="chart-download"><i class="fas fa-download"></i></button>
+                            <button class="chart-fullscreen"><i class="fas fa-expand"></i></button>
+                        </div>
+                    </div>
+                    <div class="chart-container" style="position: relative; height: 400px;">
+                        <canvas id="timeSeriesChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Fish Processing Rates</h3>
+                        <div class="chart-controls">
+                            <button class="chart-download"><i class="fas fa-download"></i></button>
+                            <button class="chart-fullscreen"><i class="fas fa-expand"></i></button>
+                        </div>
+                    </div>
+                    <div class="chart-container" style="position: relative; height: 300px;">
+                        <canvas id="fishProcessingChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SDG Framework Section -->
+        <section id="sdg" class="section">
+            <div class="section-header">
+                <h2>SDG Integration Framework</h2>
+                <p>Interactive exploration of all 17 Sustainable Development Goals</p>
+            </div>
+
+            <div class="sdg-content">
+                <div class="sdg-wheel-large" id="sdgWheelLarge">
+                    <div class="sdg-wheel-center">
+                        <div class="center-content">
+                            <h3>17 SDGs</h3>
+                            <p>Integrated Framework</p>
+                            <div class="progress-ring">
+                                <svg width="120" height="120">
+                                    <circle cx="60" cy="60" r="50" stroke="#e5e7eb" stroke-width="8" fill="none"></circle>
+                                    <circle id="progressCircle" cx="60" cy="60" r="50" stroke="#1e40af" stroke-width="8" fill="none" stroke-linecap="round" transform="rotate(-90 60 60)"></circle>
+                                </svg>
+                                <div class="progress-text">78%</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sdg-segments-large"></div>
+                </div>
+
+                <div class="sdg-details">
+                    <div id="sdgDetailCard" class="sdg-detail-card">
+                        <div class="detail-header">
+                            <div class="sdg-icon">🎯</div>
+                            <div>
+                                <h3>Select an SDG</h3>
+                                <p>Click on any SDG in the wheel to explore details</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sdg-implementation-grid">
+                <div class="implementation-card">
+                    <h3>Implementation Clusters</h3>
+                    <div class="cluster-list" id="clusterList">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="implementation-card">
+                    <h3>Investment Analysis</h3>
+                    <div class="investment-breakdown">
+                        <div class="investment-item">
+                            <span>Total Investment Required</span>
+                            <strong>৳300M</strong>
+                        </div>
+                        <div class="investment-item">
+                            <span>Expected ROI (5 years)</span>
+                            <strong>340%</strong>
+                        </div>
+                        <div class="investment-item">
+                            <span>Direct Beneficiaries</span>
+                            <strong>101,000</strong>
+                        </div>
+                        <div class="investment-item">
+                            <span>Global Impact Potential</span>
+                            <strong>570M People</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Impact Calculator Section -->
+        <section id="calculator" class="section">
+            <div class="section-header">
+                <h2>Impact Calculator</h2>
+                <p>Experiment with different investment scenarios and see projected outcomes</p>
+            </div>
+
+            <div class="calculator-content">
+                <div class="calculator-inputs">
+                    <div class="input-group">
+                        <label for="investmentAmount">Total Investment (Million BDT)</label>
+                        <div class="slider-container">
+                            <input type="range" id="investmentAmount" min="50" max="1000" value="300" class="slider">
+                            <div class="slider-value">৳300M</div>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="timeHorizon">Implementation Period (Years)</label>
+                        <div class="slider-container">
+                            <input type="range" id="timeHorizon" min="3" max="15" value="5" class="slider">
+                            <div class="slider-value">5 Years</div>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="focusArea">Primary Focus Area</label>
+                        <select id="focusArea" class="form-control">
+                            <option value="balanced">Balanced Approach</option>
+                            <option value="climate">Climate Adaptation</option>
+                            <option value="economic">Economic Development</option>
+                            <option value="social">Social Development</option>
+                            <option value="environmental">Environmental Conservation</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="calculator-results">
+                    <div class="result-cards">
+                        <div class="result-card">
+                            <div class="result-icon">👥</div>
+                            <div class="result-content">
+                                <h3>Direct Beneficiaries</h3>
+                                <div class="result-value" id="beneficiariesResult">101,000</div>
+                                <div class="result-change">+12% from baseline</div>
+                            </div>
+                        </div>
+
+                        <div class="result-card">
+                            <div class="result-icon">💰</div>
+                            <div class="result-content">
+                                <h3>Economic Return</h3>
+                                <div class="result-value" id="roiResult">340%</div>
+                                <div class="result-change">5-year ROI</div>
+                            </div>
+                        </div>
+
+                        <div class="result-card">
+                            <div class="result-icon">🌱</div>
+                            <div class="result-content">
+                                <h3>CO₂ Offset</h3>
+                                <div class="result-value" id="carbonResult">8,000</div>
+                                <div class="result-change">tons annually</div>
+                            </div>
+                        </div>
+
+                        <div class="result-card">
+                            <div class="result-icon">🎯</div>
+                            <div class="result-content">
+                                <h3>SDG Score</h3>
+                                <div class="result-value" id="sdgResult">78%</div>
+                                <div class="result-change">overall progress</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="scenario-comparison">
+                        <h3>Scenario Comparison</h3>
+                        <div class="comparison-chart-container" style="position: relative; height: 300px;">
+                            <canvas id="scenarioChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Export & Share Section -->
+        <section id="export" class="section">
+            <div class="section-header">
+                <h2>Export & Share</h2>
+                <p>Download data, generate reports, and share findings</p>
+            </div>
+
+            <div class="export-grid">
+                <div class="export-card">
+                    <div class="export-icon">
+                        <i class="fas fa-file-csv"></i>
+                    </div>
+                    <h3>Raw Data Export</h3>
+                    <p>Download complete datasets in CSV or Excel format for further analysis</p>
+                    <div class="export-options">
+                        <button class="btn btn--outline" data-format="csv">
+                            <i class="fas fa-download"></i>
+                            Download CSV
+                        </button>
+                        <button class="btn btn--outline" data-format="excel">
+                            <i class="fas fa-download"></i>
+                            Download Excel
+                        </button>
+                    </div>
+                </div>
+
+                <div class="export-card">
+                    <div class="export-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Charts & Visualizations</h3>
+                    <p>Export individual charts in high-resolution formats</p>
+                    <div class="export-options">
+                        <button class="btn btn--outline" data-format="png">
+                            <i class="fas fa-image"></i>
+                            PNG Images
+                        </button>
+                        <button class="btn btn--outline" data-format="svg">
+                            <i class="fas fa-vector-square"></i>
+                            SVG Vector
+                        </button>
+                    </div>
+                </div>
+
+                <div class="export-card">
+                    <div class="export-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <h3>Research Report</h3>
+                    <p>Generate comprehensive PDF report with all findings and visualizations</p>
+                    <div class="export-options">
+                        <button class="btn btn--primary" data-format="pdf">
+                            <i class="fas fa-file-pdf"></i>
+                            Generate PDF Report
+                        </button>
+                    </div>
+                </div>
+
+                <div class="export-card">
+                    <div class="export-icon">
+                        <i class="fas fa-presentation"></i>
+                    </div>
+                    <h3>Presentation Slides</h3>
+                    <p>Create presentation-ready slides with key visualizations</p>
+                    <div class="export-options">
+                        <button class="btn btn--outline" data-format="pptx">
+                            <i class="fas fa-file-powerpoint"></i>
+                            PowerPoint
+                        </button>
+                    </div>
+                </div>
+
+                <div class="export-card">
+                    <div class="export-icon">
+                        <i class="fas fa-share-alt"></i>
+                    </div>
+                    <h3>Share & Collaborate</h3>
+                    <p>Generate shareable links and citations for academic use</p>
+                    <div class="export-options">
+                        <button class="btn btn--outline" id="generateShareLink">
+                            <i class="fas fa-link"></i>
+                            Get Share Link
+                        </button>
+                        <button class="btn btn--outline" id="generateCitation">
+                            <i class="fas fa-quote-left"></i>
+                            Generate Citation
+                        </button>
+                    </div>
+                </div>
+
+                <div class="export-card">
+                    <div class="export-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Developer Access</h3>
+                    <p>API endpoints and JSON data for integration</p>
+                    <div class="export-options">
+                        <button class="btn btn--outline" data-format="json">
+                            <i class="fas fa-code"></i>
+                            JSON Data
+                        </button>
+                        <button class="btn btn--outline" id="apiDocs">
+                            <i class="fas fa-book"></i>
+                            API Docs
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <div id="stakeholderModal" class="modal hidden">
+        <div class="modal-overlay" onclick="closeModal('stakeholderModal')"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Select Stakeholder View</h3>
+                <button class="modal-close" onclick="closeModal('stakeholderModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="stakeholder-options">
+                    <button class="stakeholder-option active" data-stakeholder="policyMaker">
+                        <i class="fas fa-gavel"></i>
+                        <span>Policy Maker</span>
+                        <small>Governance & Implementation</small>
+                    </button>
+                    <button class="stakeholder-option" data-stakeholder="investor">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Investor</span>
+                        <small>ROI & Risk Analysis</small>
+                    </button>
+                    <button class="stakeholder-option" data-stakeholder="researcher">
+                        <i class="fas fa-microscope"></i>
+                        <span>Researcher</span>
+                        <small>Data & Methodology</small>
+                    </button>
+                    <button class="stakeholder-option" data-stakeholder="community">
+                        <i class="fas fa-users"></i>
+                        <span>Community</span>
+                        <small>Local Impact & Benefits</small>
+                    </button>
+                    <button class="stakeholder-option" data-stakeholder="military">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Military Partnership</span>
+                        <small>Security & Logistics</small>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="citationModal" class="modal hidden">
+        <div class="modal-overlay" onclick="closeModal('citationModal')"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Academic Citation</h3>
+                <button class="modal-close" onclick="closeModal('citationModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="citation-formats">
+                    <div class="citation-option">
+                        <strong>APA Format:</strong>
+                        <div class="citation-text">
+                            Sohan, M. S. (2025). <em>Transforming Bangladesh's Coastal Belt: Integrated SDG Framework</em>. ShapeSpire Organisation. Retrieved from https://bangladesh-sdg-framework.org
+                        </div>
+                        <button class="copy-citation">Copy</button>
+                    </div>
+                    <div class="citation-option">
+                        <strong>MLA Format:</strong>
+                        <div class="citation-text">
+                            Sohan, Architect Md. Sohanujjaman. "Transforming Bangladesh's Coastal Belt: Integrated SDG Framework." ShapeSpire Organisation, 2025. Web. 2 Sep. 2025.
+                        </div>
+                        <button class="copy-citation">Copy</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
